@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tukall: drone films and photos from Iceland</title>
+<meta name="description" content="Drone films and photos from Iceland. Watch New Year's Eve over Reykjavík from above, see the photos, and write to Tukall about filming, prints and licences.">
+<link rel="canonical" href="https://tukall.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tukall: drone films and photos from Iceland">
+<meta property="og:description" content="New Year's Eve over Reykjavík, the coast and the lighthouse at Grótta, all from above.">
+<meta property="og:url" content="https://tukall.com/">
+<meta property="og:image" content="https://tukall.com/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" type="image/svg+xml" href="media/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&family=League+Spartan:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#08090b;--snow:#f4efe6;--straw:#dfae6b;--ink:#15110b;--dot:#ff8a1e;--side:max(5vw,18px,env(safe-area-inset-left,0px));color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--snow);font:17px/1.55 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"League Spartan","Futura",sans-serif;font-weight:700;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(38px,6vw,84px)}
+h3{font-size:clamp(24px,2.6vw,34px)}
+:focus-visible{outline:3px solid var(--dot);outline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.wrap{padding-inline:var(--side)}
+
+/* top */
+.top{position:relative;height:100svh;min-height:540px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.top video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 60%}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(#08090bb0,#08090b00 34%,#08090b00 62%,#08090bd9)}
+.top>*:not(video){position:relative;z-index:1}
+nav{display:flex;justify-content:flex-end;gap:clamp(18px,3vw,40px);padding:22px var(--side)}
+nav a{text-decoration:none;font-weight:600;padding:10px 0}
+nav a:hover{color:var(--dot)}
+.name{position:absolute!important;left:50%;top:13%;transform:translateX(-50%);width:min(66vw,980px)}
+.name svg{width:100%;height:auto;display:block}
+.foot{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;padding:0 var(--side) max(30px,env(safe-area-inset-bottom))}
+.foot p{font:600 clamp(21px,2.3vw,31px)/1.15 "League Spartan",sans-serif;max-width:15em;text-wrap:balance}
+.go{display:flex;align-items:center;gap:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;background:var(--snow);color:var(--ink);font-weight:600;text-decoration:none;border-radius:3px;white-space:nowrap}
+.btn:hover{background:var(--dot)}
+.quiet{min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* film */
+.film{padding-block:clamp(64px,10vw,150px) clamp(56px,8vw,120px)}
+.screen{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.screen img,.screen iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.play{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,40px);display:flex;align-items:center;gap:16px;font:600 clamp(18px,2vw,26px)/1 "League Spartan",sans-serif;text-shadow:0 1px 12px #000}
+.play i{width:clamp(56px,6vw,84px);aspect-ratio:1;border-radius:50%;background:var(--dot);display:grid;place-items:center;transition:transform .2s}
+.play i::after{content:"";border-left:clamp(17px,1.9vw,26px) solid var(--ink);border-block:clamp(11px,1.2vw,16px) solid transparent;margin-left:12%}
+.screen:hover .play i{transform:scale(1.08)}
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 6vw;align-items:end;margin-top:clamp(24px,3vw,44px)}
+
+/* city strip */
+.city,.write{scroll-margin-top:44px}
+.city header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:26px}
+.strip{overflow-x:auto;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--dot) #1d2026;touch-action:pan-x pan-y}
+.strip.held{cursor:grabbing}
+.strip img{height:min(78vh,760px);width:auto;max-width:none;user-select:none;-webkit-user-drag:none}
+
+/* photos */
+.shots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(8px,1vw,16px)}
+.shots button{position:relative;overflow:hidden;text-align:left;display:block}
+.shots img{width:100%;height:100%;object-fit:cover}
+.shots span{display:block;padding:10px 0 20px;font-size:16px}
+.shots .pic{display:block;overflow:hidden}
+.w12{grid-column:span 12}.w7{grid-column:span 7}.w5{grid-column:span 5}.w6{grid-column:span 6}
+.w12 .pic{aspect-ratio:16/8.4}.w6 .pic{aspect-ratio:3/2}.w7 .pic,.w5 .pic{height:clamp(300px,50vw,760px)}
+.wide .pic{aspect-ratio:2000/840}
+.night{padding-block:clamp(60px,8vw,120px) clamp(50px,7vw,100px)}
+.day{background:var(--straw);color:var(--ink);padding-block:clamp(60px,9vw,130px) clamp(50px,7vw,100px)}
+.night h2,.day h2{margin-bottom:clamp(24px,3.4vw,48px)}
+
+/* contact */
+.write{background:var(--straw);color:var(--ink);padding-bottom:clamp(64px,9vw,130px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 6vw;align-items:end}
+.mail{display:inline-block;font:700 clamp(30px,5.6vw,80px)/1.05 "League Spartan",sans-serif;letter-spacing:-.03em;text-decoration-thickness:.06em;text-underline-offset:.12em;margin-top:.35em}
+.mail:hover{text-decoration-color:#fff}
+.day .btn,.write .btn{background:var(--ink);color:var(--snow)}
+.links{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.links a{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:2px solid var(--ink);text-decoration:none;font-weight:600}
+.links a span{font-weight:400}
+.links a:hover{background:#15110b18}
+
+/* end */
+.end{position:relative;background:#8a8f8d}
+.end img{width:100%;height:auto}
+.end p{position:absolute;right:var(--side);bottom:18px;font-size:15px;color:#fff;text-shadow:0 1px 8px #000c}
+
+/* big view */
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#050607;color:var(--snow)}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog img{width:100%;height:100%;object-fit:contain}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px var(--side) max(14px,env(safe-area-inset-bottom))}
+.bar div{display:flex;gap:22px;white-space:nowrap}
+.bar button{min-height:44px;font-weight:600}
+.bar button:hover{color:var(--dot)}
+
+@media(max-width:720px){
+  .name{width:84vw;top:15%}
+  .top video{object-position:58% 50%}
+  .about,.write{grid-template-columns:minmax(0,1fr)}
+  .w6,.w7,.w5{grid-column:span 12}
+  .w12 .pic,.wide .pic{aspect-ratio:3/2}
+  .w7 .pic{height:auto;aspect-ratio:3/2}.w5 .pic{height:auto;aspect-ratio:4/5}
+  .shots span{padding-bottom:12px}
+  .strip img{height:60vh}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <video id="sky" muted loop playsinline autoplay preload="auto" poster="media/hero.jpg" aria-label="Fireworks over the towers of Reykjavík at night, filmed from the air">
+    <source src="media/hero-small.mp4" type="video/mp4" media="(max-width:900px)">
+    <source src="media/hero.mp4" type="video/mp4">
+  </video>
+  <nav aria-label="Page">
+    <a href="#film">Film</a><a href="#photos">Photos</a><a href="#contact">Contact</a>
+  </nav>
+  <h1 class="name"><svg viewBox="0 -4 597 106" role="img" aria-label="Tukall"><g fill="#f4efe6"><path d="M0 0H90V26H58V100H32V26H0Z"/><path transform="translate(104 0)" d="M0 0H26V57a18 18 0 0 0 36 0V0H88V57a44 44 0 0 1 -88 0Z"/><path transform="translate(212 0)" d="M0 0H26V39L56 0H89L52 47L92 100H59L33 65L26 74V100H0Z"/><path transform="translate(312 0)" d="M0 100L57 -3L114 100H84L69 69L57 83L45 66L29 100Z"/><path transform="translate(441 0)" d="M0 0H26V74H72V100H0Z"/><path transform="translate(525 0)" d="M0 0H26V74H72V100H0Z"/></g><circle cx="414" cy="13" r="13" fill="#ff8a1e"/></svg></h1>
+  <div class="foot">
+    <p>Drone films and photos from Iceland</p>
+    <div class="go">
+      <button class="quiet" id="hold" type="button">Pause</button>
+      <a class="btn" href="#film">Watch the film</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="film wrap" id="film">
+  <button class="screen" id="screen" type="button" aria-label="Play the film: New Year's Eve over Reykjavík, 2 minutes 55 seconds">
+    <img src="media/film-still.jpg" width="1920" height="1080" loading="lazy" alt="Fireworks beside Hallgrímskirkja church, seen from the air">
+    <span class="play"><i></i>Play, 2:55</span>
+  </button>
+  <div class="about">
+    <h2>New Year's Eve over Reykjavík</h2>
+    <p>On the last night of 2026 the whole city set off fireworks, and I flew above the shore road to film it. In 4K, from the quiet before to the first minutes of 2027.</p>
+  </div>
+</section>
+
+<section class="city" id="photos" aria-labelledby="city-h">
+  <header class="wrap"><h2 id="city-h">The whole city in one photo</h2><p>Drag sideways to look around.</p></header>
+  <div class="strip" id="strip" tabindex="0" role="region" aria-label="Wide night photo of Reykjavík, scrolls sideways">
+    <img src="media/panorama.jpg" width="5600" height="1281" loading="lazy" alt="Night panorama of Reykjavík in snow, from the bay along the shore road to Harpa and the harbour">
+  </div>
+</section>
+
+<section class="night wrap">
+  <h2>Night</h2>
+  <div class="shots" id="night"></div>
+</section>
+
+<section class="day wrap">
+  <h2>Day</h2>
+  <div class="shots" id="day"></div>
+</section>
+
+<section class="write wrap" id="contact">
+  <div>
+    <h3>Filming, prints, or a photo for your project? Write to me.</h3>
+    <a class="mail" href="mailto:tukall@tukall.com">tukall@tukall.com</a>
+  </div>
+  <ul class="links">
+    <li><a href="https://www.youtube.com/@tukallfilms" rel="me noopener" target="_blank">YouTube <span>@tukallfilms</span></a></li>
+    <li><a href="https://www.instagram.com/tukall.iceland/" rel="me noopener" target="_blank">Instagram <span>@tukall.iceland</span></a></li>
+    <li><a href="https://www.tiktok.com/@tukallfilms" rel="me noopener" target="_blank">TikTok <span>@tukallfilms</span></a></li>
+  </ul>
+</section>
+</main>
+
+<footer class="end">
+  <picture>
+    <source srcset="media/lighthouse-name-phone.jpg" media="(max-width:720px)" width="1068" height="1900">
+    <img src="media/lighthouse-name.jpg" width="2400" height="1350" loading="lazy" alt="Grótta lighthouse by day, standing in as a letter in the name Tukall">
+  </picture>
+  <p>© 2027 Tukall. All photos and films are my own.</p>
+</footer>
+
+<dialog id="big" aria-label="Photo">
+  <img id="big-i" alt="">
+  <div class="bar"><p id="big-t"></p><div><button type="button" id="prev">Back</button><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></div></div>
+</dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const P=[
+ ['night','w12','fireworks','Fireworks at Hallgrímskirkja',2000,1125],
+ ['night','w6','coast-road','The shore road, Sæbraut',1800,1200],
+ ['night','w6','harbour','Harpa and the old harbour',1800,1200],
+ ['night','w12 wide','flare','A red flare lights the towers',1800,1199],
+ ['day','w12','island','Grótta, at the edge of the city',2200,1375],
+ ['day','w7','path','The way out to the island',1800,1200],
+ ['day','w5','lighthouse','Grótta lighthouse',1440,1800],
+ ['day','w12 wide','town','Seltjarnarnes and Reykjavík, just before sunset',2000,840]];
+for(const k of ['night','day'])$(k).innerHTML=P.map((p,i)=>p[0]!==k?'':`<button type="button" class="${p[1]}" data-i="${i}"><span class="pic" style="padding:0"><img src="media/${p[2]}.jpg" width="${p[4]}" height="${p[5]}" loading="lazy" alt="${p[3]}"></span><span>${p[3]}</span></button>`).join('');
+
+let at=0;const big=$('big');
+const show=i=>{at=(i+P.length)%P.length;$('big-i').src=`media/${P[at][2]}.jpg`;$('big-i').alt=$('big-t').textContent=P[at][3]};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){show(+b.dataset.i);big.showModal()}});
+$('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('shut').onclick=()=>big.close();
+big.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
+let tx=0;big.addEventListener('touchstart',e=>tx=e.changedTouches[0].clientX,{passive:true});
+big.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(at+(d<0?1:-1))});
+
+const sky=$('sky'),hold=$('hold'),say=()=>hold.textContent=sky.paused?'Play':'Pause';
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){sky.removeAttribute('autoplay');sky.pause()}
+hold.onclick=()=>sky.paused?sky.play():sky.pause();
+sky.onplay=sky.onpause=say;say();
+
+$('screen').onclick=()=>{
+ if(!sky.paused)sky.pause();
+ const d=document.createElement('div');d.className='screen';
+ d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/j7DOAVMmwFM?autoplay=1&rel=0" title="New Year\'s Eve over Reykjavík" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+ $('screen').replaceWith(d)};
+
+const s=$('strip'),pic=s.firstElementChild;
+const mid=()=>{s.scrollLeft=(s.scrollWidth-s.clientWidth)*.42};
+pic.complete?mid():pic.onload=mid;mid();
+let down=null;
+s.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){down=[e.clientX,s.scrollLeft];s.classList.add('held');s.setPointerCapture(e.pointerId)}});
+s.addEventListener('pointermove',e=>{if(down)s.scrollLeft=down[1]-(e.clientX-down[0])});
+for(const n of ['pointerup','pointercancel'])s.addEventListener(n,()=>{down=null;s.classList.remove('held')});
+}
+</script>
+</body>
+</html>
