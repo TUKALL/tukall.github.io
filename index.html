@@ -48,14 +48,6 @@ nav a:hover{color:var(--dot)}
 .btn:hover{background:var(--dot)}
 .quiet{min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
-/* music */
-.music{position:fixed;z-index:5;left:var(--side);top:max(23px,env(safe-area-inset-top,0px));display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 10px;border-radius:22px;background:#08090bf5;font-weight:600}
-.music i{width:38px;height:22px;border-radius:11px;background:#5b5f66;padding:3px;transition:background .2s}
-.music i::after{content:"";display:block;width:16px;height:16px;border-radius:50%;background:var(--snow);transition:transform .2s}
-.music[aria-checked=true] i{background:var(--dot)}
-.music[aria-checked=true] i::after{transform:translateX(16px)}
-.music:hover{color:var(--dot)}
-
 /* film */
 .film{padding-block:clamp(64px,10vw,150px) clamp(56px,8vw,120px)}
 .screen{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
@@ -142,13 +134,10 @@ dialog img{width:100%;height:100%;object-fit:contain}
   .shots span{padding-bottom:12px}
   .strip img{height:60vh}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play i,.music i,.music i::after{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play i{transition:none}}
 </style>
 </head>
 <body>
-
-<button class="music" id="music" type="button" role="switch" aria-checked="false"><i></i>Music</button>
-<audio id="tune" src="media/music.m4a" preload="none" loop></audio>
 
 <header class="top">
   <video id="sky" muted loop playsinline autoplay preload="auto" poster="media/hero.jpg" aria-label="Fireworks over the towers of Reykjavík at night, filmed from the air">
@@ -178,7 +167,7 @@ dialog img{width:100%;height:100%;object-fit:contain}
     <h2>Twenty Hours of Night</h2>
     <div>
       <p>The first day of 2027 gave Reykjavík about four hours of light. Then came almost twenty hours of night, so we went looking for the light.</p>
-      <p class="credit">Music in the film and on this page: ‘Light in Dark Places’ by Scott Buckley, released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">www.scottbuckley.com.au</a></p>
+      <p class="credit">Music: ‘Light in Dark Places’ by Scott Buckley, released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">www.scottbuckley.com.au</a></p>
     </div>
   </div>
 
@@ -283,16 +272,7 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches){sky.removeAttribute('a
 hold.onclick=()=>sky.paused?sky.play():sky.pause();
 sky.onplay=sky.onpause=say;say();
 
-const music=$('music'),tune=$('tune');let fade=0;
 const films=()=>document.querySelectorAll('.screen iframe').forEach(f=>f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','https://www.youtube-nocookie.com'));
-const tone=on=>{
- music.setAttribute('aria-checked',on);clearInterval(fade);
- if(on){films();tune.volume=tune.paused?0:tune.volume;tune.play().catch(()=>tone(false))}
- fade=setInterval(()=>{const v=tune.volume+(on?.04:-.08);tune.volume=Math.min(.7,Math.max(0,v));
-  if(on?v>=.7:v<=0){clearInterval(fade);if(!on)tune.pause()}},50)};
-const wanted=()=>music.getAttribute('aria-checked')==='true';
-music.onclick=()=>tone(!wanted());
-document.addEventListener('visibilitychange',()=>{if(wanted())document.hidden?tune.pause():tune.play().catch(()=>tone(false))});
 
 const short=$('short');
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)short.controls=true;
@@ -301,7 +281,7 @@ else new IntersectionObserver(l=>l[l.length-1].isIntersecting?short.play().catch
 const play=(b,id,name,cls)=>b.onclick=()=>{
  if(location.protocol==='file:')return open('https://youtu.be/'+id);
  if(!sky.paused)sky.pause();
- films();if(wanted())tone(false);
+ films();
  const d=document.createElement('div');d.className=cls;
  d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1" title="${name}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
  b.replaceWith(d)};
