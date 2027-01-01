@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tukall: drone films and photos from Iceland</title>
-<meta name="description" content="Drone films and photos from Iceland. Watch New Year's Eve over Reykjavík from above, see the photos, and write to Tukall about filming, prints and licences.">
+<meta name="description" content="Drone films and photos from Iceland. Watch Twenty Hours of Night and New Year's Eve over Reykjavík, see the photos, and write to Tukall about filming, prints and licences.">
 <link rel="canonical" href="https://tukall.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tukall: drone films and photos from Iceland">
-<meta property="og:description" content="New Year's Eve over Reykjavík, the coast and the lighthouse at Grótta, all from above.">
+<meta property="og:description" content="Twenty Hours of Night, New Year's Eve over Reykjavík, the coast and the lighthouse at Grótta, all from above.">
 <meta property="og:url" content="https://tukall.com/">
 <meta property="og:image" content="https://tukall.com/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -51,12 +51,18 @@ nav a:hover{color:var(--dot)}
 /* film */
 .film{padding-block:clamp(64px,10vw,150px) clamp(56px,8vw,120px)}
 .screen{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.screen.scope{aspect-ratio:1920/804}
 .screen img,.screen iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
 .play{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,40px);display:flex;align-items:center;gap:16px;font:600 clamp(18px,2vw,26px)/1 "League Spartan",sans-serif;text-shadow:0 1px 12px #000}
 .play i{width:clamp(56px,6vw,84px);aspect-ratio:1;border-radius:50%;background:var(--dot);display:grid;place-items:center;transition:transform .2s}
 .play i::after{content:"";border-left:clamp(17px,1.9vw,26px) solid var(--ink);border-block:clamp(11px,1.2vw,16px) solid transparent;margin-left:12%}
 .screen:hover .play i{transform:scale(1.08)}
 .about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 6vw;align-items:end;margin-top:clamp(24px,3vw,44px)}
+.credit{margin-top:14px;font-size:15px;color:#b9b4ab}
+.credit a{text-underline-offset:3px;white-space:nowrap}
+.credit a:hover{color:var(--dot)}
+.second{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 6vw;align-items:end;margin-top:clamp(72px,10vw,150px)}
+.second h2{font-size:clamp(32px,3.9vw,58px);margin-bottom:.4em}
 
 /* city strip */
 .city,.write{scroll-margin-top:44px}
@@ -105,7 +111,8 @@ dialog img{width:100%;height:100%;object-fit:contain}
 @media(max-width:720px){
   .name{width:84vw;top:15%}
   .top video{object-position:58% 50%}
-  .about,.write{grid-template-columns:minmax(0,1fr)}
+  .screen.scope{aspect-ratio:16/9}
+  .about,.second,.write{grid-template-columns:minmax(0,1fr)}
   .w6,.w7,.w5{grid-column:span 12}
   .w12 .pic,.wide .pic{aspect-ratio:3/2}
   .w7 .pic{height:auto;aspect-ratio:3/2}.w5 .pic{height:auto;aspect-ratio:4/5}
@@ -137,13 +144,27 @@ dialog img{width:100%;height:100%;object-fit:contain}
 
 <main>
 <section class="film wrap" id="film">
-  <button class="screen" id="screen" type="button" aria-label="Play the film: New Year's Eve over Reykjavík, 2 minutes 55 seconds">
-    <img src="media/film-still.jpg" width="1920" height="1080" loading="lazy" alt="Fireworks beside Hallgrímskirkja church, seen from the air">
-    <span class="play"><i></i>Play, 2:55</span>
+  <button class="screen scope" id="new" type="button" aria-label="Play the film: Twenty Hours of Night, 1 minute 29 seconds, with music">
+    <img src="media/twenty-hours.jpg" width="1920" height="804" loading="lazy" alt="Perlan at night from the air, its round walls lit purple and snow on the ground">
+    <span class="play"><i></i>Play, 1:29</span>
   </button>
   <div class="about">
-    <h2>New Year's Eve over Reykjavík</h2>
-    <p>On the last night of 2026 the whole city set off fireworks, and I flew above the shore road to film it. In 4K, from the quiet before to the first minutes of 2027.</p>
+    <h2>Twenty Hours of Night</h2>
+    <div>
+      <p>The first day of 2027 gave Reykjavík about four hours of light. Then came almost twenty hours of night, so we went looking for the light.</p>
+      <p class="credit">Music: ‘Light in Dark Places’ by Scott Buckley, released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">www.scottbuckley.com.au</a></p>
+    </div>
+  </div>
+
+  <div class="second">
+    <button class="screen" id="screen" type="button" aria-label="Play the film: New Year's Eve over Reykjavík, 2 minutes 55 seconds">
+      <img src="media/film-still.jpg" width="1920" height="1080" loading="lazy" alt="Fireworks beside Hallgrímskirkja church, seen from the air">
+      <span class="play"><i></i>Play, 2:55</span>
+    </button>
+    <div>
+      <h2>New Year's Eve over Reykjavík</h2>
+      <p>On the last night of 2026 the whole city set off fireworks, and I flew above the shore road to film it. In 4K, from the quiet before to the first minutes of 2027.</p>
+    </div>
   </div>
 </section>
 
@@ -217,11 +238,15 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches){sky.removeAttribute('a
 hold.onclick=()=>sky.paused?sky.play():sky.pause();
 sky.onplay=sky.onpause=say;say();
 
-$('screen').onclick=()=>{
+const play=(b,id,name,cls)=>b.onclick=()=>{
+ if(location.protocol==='file:')return open('https://youtu.be/'+id);
  if(!sky.paused)sky.pause();
- const d=document.createElement('div');d.className='screen';
- d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/j7DOAVMmwFM?autoplay=1&rel=0" title="New Year\'s Eve over Reykjavík" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
- $('screen').replaceWith(d)};
+ document.querySelectorAll('.screen iframe').forEach(f=>f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','https://www.youtube-nocookie.com'));
+ const d=document.createElement('div');d.className=cls;
+ d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1" title="${name}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+ b.replaceWith(d)};
+play($('new'),'jVMqCRX2cpY','Twenty Hours of Night','screen scope');
+play($('screen'),'j7DOAVMmwFM',"New Year's Eve over Reykjavík",'screen');
 
 const s=$('strip'),pic=s.firstElementChild;
 const mid=()=>{s.scrollLeft=(s.scrollWidth-s.clientWidth)*.42};
