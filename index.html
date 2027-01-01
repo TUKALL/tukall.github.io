@@ -48,6 +48,14 @@ nav a:hover{color:var(--dot)}
 .btn:hover{background:var(--dot)}
 .quiet{min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
+/* music */
+.music{position:fixed;z-index:5;left:var(--side);top:max(23px,env(safe-area-inset-top,0px));display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 10px;border-radius:22px;background:#08090bf5;font-weight:600}
+.music i{width:38px;height:22px;border-radius:11px;background:#5b5f66;padding:3px;transition:background .2s}
+.music i::after{content:"";display:block;width:16px;height:16px;border-radius:50%;background:var(--snow);transition:transform .2s}
+.music[aria-checked=true] i{background:var(--dot)}
+.music[aria-checked=true] i::after{transform:translateX(16px)}
+.music:hover{color:var(--dot)}
+
 /* film */
 .film{padding-block:clamp(64px,10vw,150px) clamp(56px,8vw,120px)}
 .screen{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
@@ -63,6 +71,21 @@ nav a:hover{color:var(--dot)}
 .credit a:hover{color:var(--dot)}
 .second{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 6vw;align-items:end;margin-top:clamp(72px,10vw,150px)}
 .second h2{font-size:clamp(32px,3.9vw,58px);margin-bottom:.4em}
+
+.short{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 6vw;align-items:center;margin-top:clamp(72px,10vw,150px)}
+.post{justify-self:center;width:min(100%,calc(78svh*9/16),420px);background:#000;border:1px solid #2b2f36;border-radius:10px;overflow:hidden;font-size:15px;line-height:1.3}
+.post a{text-decoration:none}
+.who{display:flex;align-items:center;gap:11px;padding:11px 13px}
+.who img{width:40px;height:40px;border-radius:50%}
+.who b{display:block;font-weight:600}
+.who:hover b,.view:hover{text-decoration:underline;text-underline-offset:3px}
+.who small{display:block;font-size:13px;color:#b9b4ab}
+.who svg{width:24px;height:24px;margin-left:auto;flex:none}
+.tall{display:block;position:relative;aspect-ratio:9/16;background:#000}
+.view{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 15px;font-weight:600}
+.short video{width:100%;height:100%;object-fit:cover}
+.short h2{font-size:clamp(32px,3.9vw,58px);margin-bottom:.4em}
+.short .btn{margin-top:24px}
 
 /* city strip */
 .city,.write{scroll-margin-top:44px}
@@ -112,17 +135,20 @@ dialog img{width:100%;height:100%;object-fit:contain}
   .name{width:84vw;top:15%}
   .top video{object-position:58% 50%}
   .screen.scope{aspect-ratio:16/9}
-  .about,.second,.write{grid-template-columns:minmax(0,1fr)}
+  .about,.second,.short,.write{grid-template-columns:minmax(0,1fr)}
   .w6,.w7,.w5{grid-column:span 12}
   .w12 .pic,.wide .pic{aspect-ratio:3/2}
   .w7 .pic{height:auto;aspect-ratio:3/2}.w5 .pic{height:auto;aspect-ratio:4/5}
   .shots span{padding-bottom:12px}
   .strip img{height:60vh}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play i{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play i,.music i,.music i::after{transition:none}}
 </style>
 </head>
 <body>
+
+<button class="music" id="music" type="button" role="switch" aria-checked="false"><i></i>Music</button>
+<audio id="tune" src="media/music.m4a" preload="none" loop></audio>
 
 <header class="top">
   <video id="sky" muted loop playsinline autoplay preload="auto" poster="media/hero.jpg" aria-label="Fireworks over the towers of Reykjavík at night, filmed from the air">
@@ -152,7 +178,7 @@ dialog img{width:100%;height:100%;object-fit:contain}
     <h2>Twenty Hours of Night</h2>
     <div>
       <p>The first day of 2027 gave Reykjavík about four hours of light. Then came almost twenty hours of night, so we went looking for the light.</p>
-      <p class="credit">Music: ‘Light in Dark Places’ by Scott Buckley, released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">www.scottbuckley.com.au</a></p>
+      <p class="credit">Music in the film and on this page: ‘Light in Dark Places’ by Scott Buckley, released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">www.scottbuckley.com.au</a></p>
     </div>
   </div>
 
@@ -164,6 +190,25 @@ dialog img{width:100%;height:100%;object-fit:contain}
     <div>
       <h2>New Year's Eve over Reykjavík</h2>
       <p>On the last night of 2026 the whole city set off fireworks, and I flew above the shore road to film it. In 4K, from the quiet before to the first minutes of 2027.</p>
+    </div>
+  </div>
+
+  <div class="short">
+    <article class="post" aria-label="Instagram post by tukall.iceland">
+      <a class="who" href="https://www.instagram.com/tukall.iceland/" target="_blank" rel="noopener">
+        <img src="media/profile.jpg" width="160" height="160" loading="lazy" alt="">
+        <span><b>tukall.iceland</b><small>Don Toliver · VOGUE</small></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Instagram"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="tall" href="https://www.instagram.com/reel/Dhq-Uzax_wm/" target="_blank" rel="noopener" aria-label="Watch this reel with the song on Instagram">
+        <video id="short" muted loop playsinline preload="none" poster="media/night-short.jpg" src="media/night-short.mp4"></video>
+      </a>
+      <a class="view" href="https://www.instagram.com/reel/Dhq-Uzax_wm/" target="_blank" rel="noopener">View on Instagram <span aria-hidden="true">→</span></a>
+    </article>
+    <div>
+      <h2>The same night in 16 seconds</h2>
+      <p>A fast cut of Perlan, the snowy roads and the city, edited to ‘VOGUE’ by Don Toliver. Tap the video to hear it with the song on Instagram.</p>
+      <a class="btn" href="https://www.instagram.com/tukall.iceland/" target="_blank" rel="noopener">Follow on Instagram</a>
     </div>
   </div>
 </section>
@@ -238,10 +283,25 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches){sky.removeAttribute('a
 hold.onclick=()=>sky.paused?sky.play():sky.pause();
 sky.onplay=sky.onpause=say;say();
 
+const music=$('music'),tune=$('tune');let fade=0;
+const films=()=>document.querySelectorAll('.screen iframe').forEach(f=>f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','https://www.youtube-nocookie.com'));
+const tone=on=>{
+ music.setAttribute('aria-checked',on);clearInterval(fade);
+ if(on){films();tune.volume=tune.paused?0:tune.volume;tune.play().catch(()=>tone(false))}
+ fade=setInterval(()=>{const v=tune.volume+(on?.04:-.08);tune.volume=Math.min(.7,Math.max(0,v));
+  if(on?v>=.7:v<=0){clearInterval(fade);if(!on)tune.pause()}},50)};
+const wanted=()=>music.getAttribute('aria-checked')==='true';
+music.onclick=()=>tone(!wanted());
+document.addEventListener('visibilitychange',()=>{if(wanted())document.hidden?tune.pause():tune.play().catch(()=>tone(false))});
+
+const short=$('short');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)short.controls=true;
+else new IntersectionObserver(l=>l[l.length-1].isIntersecting?short.play().catch(()=>{}):short.pause(),{threshold:.35}).observe(short);
+
 const play=(b,id,name,cls)=>b.onclick=()=>{
  if(location.protocol==='file:')return open('https://youtu.be/'+id);
  if(!sky.paused)sky.pause();
- document.querySelectorAll('.screen iframe').forEach(f=>f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','https://www.youtube-nocookie.com'));
+ films();if(wanted())tone(false);
  const d=document.createElement('div');d.className=cls;
  d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1" title="${name}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
  b.replaceWith(d)};
