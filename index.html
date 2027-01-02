@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tukall: drone films and photos from Iceland</title>
-<meta name="description" content="Drone films and photos from Iceland. Watch Twenty Hours of Night and New Year's Eve over Reykjavík, see the photos, and write to Tukall about filming, prints and licences.">
+<meta name="description" content="Drone films and photos from Iceland. Watch films of Reykjavík at night and the lighthouse at Grótta, see the photos, and hire Tukall for drone filming, photos and prints.">
 <link rel="canonical" href="https://tukall.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tukall: drone films and photos from Iceland">
@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tukall.com/">
 <meta property="og:image" content="https://tukall.com/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tukall.com/#tukall","name":"Tukall","alternateName":"Tukall Films","url":"https://tukall.com/","email":"tukall@tukall.com","description":"Drone films and photos from Iceland.","areaServed":"Iceland","image":"https://tukall.com/media/share.jpg","sameAs":["https://www.youtube.com/@tukallfilms","https://www.instagram.com/tukall.iceland/","https://www.tiktok.com/@tukallfilms"]},{"@type":"WebSite","name":"Tukall","url":"https://tukall.com/","inLanguage":"en"},{"@type":"VideoObject","name":"Twenty Hours of Night","description":"Reykjavík on the first day of 2027: about four hours of light, then almost twenty hours of night.","thumbnailUrl":"https://tukall.com/media/twenty-hours.jpg","uploadDate":"2027-01-01T14:47:27-08:00","duration":"PT1M29S","embedUrl":"https://www.youtube-nocookie.com/embed/jVMqCRX2cpY","url":"https://www.youtube.com/watch?v=jVMqCRX2cpY"},{"@type":"VideoObject","name":"The lighthouse at Grótta","description":"The lighthouse on a small island at the edge of Reykjavík, with a path that the sea covers at high tide.","thumbnailUrl":"https://tukall.com/media/lighthouse-film.jpg","uploadDate":"2027-01-01T14:48:32-08:00","duration":"PT1M37S","embedUrl":"https://www.youtube-nocookie.com/embed/5u1Rrg9u2ZI","url":"https://www.youtube.com/watch?v=5u1Rrg9u2ZI"},{"@type":"VideoObject","name":"New Year's Eve over Reykjavík","description":"Fireworks over Reykjavík on the last night of 2026, filmed from the air.","thumbnailUrl":"https://tukall.com/media/film-still.jpg","uploadDate":"2026-12-31T19:43:34-08:00","duration":"PT2M55S","embedUrl":"https://www.youtube-nocookie.com/embed/j7DOAVMmwFM","url":"https://www.youtube.com/watch?v=j7DOAVMmwFM"}]}</script>
 <meta name="theme-color" content="#08090b">
 <link rel="icon" type="image/svg+xml" href="media/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,6 +100,19 @@ nav a:hover{color:var(--dot)}
 .day{background:var(--straw);color:var(--ink);padding-block:clamp(60px,9vw,130px) clamp(50px,7vw,100px)}
 .night h2,.day h2{margin-bottom:clamp(24px,3.4vw,48px)}
 
+/* hire */
+.screen.pale::after{content:"";position:absolute;inset:0;background:linear-gradient(15deg,#08090bd0,#08090b00 46%);pointer-events:none}
+.screen.pale .play{z-index:1}
+.hire{background:var(--straw);color:var(--ink);padding-bottom:clamp(72px,10vw,150px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:36px 6vw;align-items:start;scroll-margin-top:44px}
+.hire,.write{margin-top:-1px}
+.hire .ask p{margin:.9em 0 1.5em;max-width:24em}
+.hire .btn{background:var(--ink);color:var(--snow)}
+.hire .btn:hover{background:#3a2c17}
+.hire dl{border-top:2px solid var(--ink)}
+.hire dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 4vw;padding:clamp(20px,2.4vw,34px) 0;border-bottom:2px solid var(--ink)}
+.hire dt{font:700 clamp(24px,2.3vw,34px)/1.05 "League Spartan","Futura",sans-serif;letter-spacing:-.02em}
+.hire dd{max-width:34em}
+
 /* contact */
 .write{background:var(--straw);color:var(--ink);padding-bottom:clamp(64px,9vw,130px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 6vw;align-items:end}
 .mail{display:inline-block;font:700 clamp(30px,5.6vw,80px)/1.05 "League Spartan",sans-serif;letter-spacing:-.03em;text-decoration-thickness:.06em;text-underline-offset:.12em;margin-top:.35em}
@@ -127,7 +141,8 @@ dialog img{width:100%;height:100%;object-fit:contain}
   .name{width:84vw;top:15%}
   .top video{object-position:58% 50%}
   .screen.scope{aspect-ratio:16/9}
-  .about,.second,.short,.write{grid-template-columns:minmax(0,1fr)}
+  .about,.second,.short,.write,.hire,.hire dl div{grid-template-columns:minmax(0,1fr)}
+  nav{gap:20px}
   .w6,.w7,.w5{grid-column:span 12}
   .w12 .pic,.wide .pic{aspect-ratio:3/2}
   .w7 .pic{height:auto;aspect-ratio:3/2}.w5 .pic{height:auto;aspect-ratio:4/5}
@@ -145,7 +160,7 @@ dialog img{width:100%;height:100%;object-fit:contain}
     <source src="media/hero.mp4" type="video/mp4">
   </video>
   <nav aria-label="Page">
-    <a href="#film">Film</a><a href="#photos">Photos</a><a href="#contact">Contact</a>
+    <a href="#film">Film</a><a href="#photos">Photos</a><a href="#hire">Hire me</a><a href="#contact">Contact</a>
   </nav>
   <h1 class="name"><svg viewBox="0 -4 597 106" role="img" aria-label="Tukall"><g fill="#f4efe6"><path d="M0 0H90V26H58V100H32V26H0Z"/><path transform="translate(104 0)" d="M0 0H26V57a18 18 0 0 0 36 0V0H88V57a44 44 0 0 1 -88 0Z"/><path transform="translate(212 0)" d="M0 0H26V39L56 0H89L52 47L92 100H59L33 65L26 74V100H0Z"/><path transform="translate(312 0)" d="M0 100L57 -3L114 100H84L69 69L57 83L45 66L29 100Z"/><path transform="translate(441 0)" d="M0 0H26V74H72V100H0Z"/><path transform="translate(525 0)" d="M0 0H26V74H72V100H0Z"/></g><circle cx="414" cy="13" r="13" fill="#ff8a1e"/></svg></h1>
   <div class="foot">
@@ -166,19 +181,8 @@ dialog img{width:100%;height:100%;object-fit:contain}
   <div class="about">
     <h2>Twenty Hours of Night</h2>
     <div>
-      <p>The first day of 2027 gave Reykjavík about four hours of light. Then came almost twenty hours of night, so we went looking for the light.</p>
+      <p>The first day of 2027 gave Reykjavík about four hours of light. Then came almost twenty hours of night, so I went looking for the light.</p>
       <p class="credit">Music: ‘Light in Dark Places’ by Scott Buckley, released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">www.scottbuckley.com.au</a></p>
-    </div>
-  </div>
-
-  <div class="second">
-    <button class="screen" id="screen" type="button" aria-label="Play the film: New Year's Eve over Reykjavík, 2 minutes 55 seconds">
-      <img src="media/film-still.jpg" width="1920" height="1080" loading="lazy" alt="Fireworks beside Hallgrímskirkja church, seen from the air">
-      <span class="play"><i></i>Play, 2:55</span>
-    </button>
-    <div>
-      <h2>New Year's Eve over Reykjavík</h2>
-      <p>On the last night of 2026 the whole city set off fireworks, and I flew above the shore road to film it. In 4K, from the quiet before to the first minutes of 2027.</p>
     </div>
   </div>
 
@@ -200,6 +204,29 @@ dialog img{width:100%;height:100%;object-fit:contain}
       <a class="btn" href="https://www.instagram.com/tukall.iceland/" target="_blank" rel="noopener">Follow on Instagram</a>
     </div>
   </div>
+
+  <div class="second">
+    <button class="screen pale" id="light" type="button" aria-label="Play the film: The lighthouse at Grótta, 1 minute 37 seconds, with music">
+      <img src="media/lighthouse-film.jpg" width="1920" height="1080" loading="lazy" alt="The white lighthouse at Grótta with its red top, seen from above beside dark rocks and sea">
+      <span class="play"><i></i>Play, 1:37</span>
+    </button>
+    <div>
+      <h2>The lighthouse at Grótta</h2>
+      <p>A small island at the edge of Reykjavík. A path of rocks leads out to the lighthouse, and at high tide the sea covers it.</p>
+      <p class="credit">Music: ‘The Great Sea’ by Scott Buckley, released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">www.scottbuckley.com.au</a></p>
+    </div>
+  </div>
+
+  <div class="second">
+    <button class="screen" id="screen" type="button" aria-label="Play the film: New Year's Eve over Reykjavík, 2 minutes 55 seconds">
+      <img src="media/film-still.jpg" width="1920" height="1080" loading="lazy" alt="Fireworks beside Hallgrímskirkja church, seen from the air">
+      <span class="play"><i></i>Play, 2:55</span>
+    </button>
+    <div>
+      <h2>New Year's Eve over Reykjavík</h2>
+      <p>On the last night of 2026 the whole city set off fireworks, and I flew above the shore road to film it. In 4K, from the quiet before to the first minutes of 2027.</p>
+    </div>
+  </div>
 </section>
 
 <section class="city" id="photos" aria-labelledby="city-h">
@@ -219,9 +246,22 @@ dialog img{width:100%;height:100%;object-fit:contain}
   <div class="shots" id="day"></div>
 </section>
 
+<section class="hire wrap" id="hire">
+  <div class="ask">
+    <h2>Hire me</h2>
+    <p>Tell me where, when and what it’s for, and I’ll write back with a price.</p>
+    <a class="btn" href="mailto:tukall@tukall.com?subject=Drone%20filming">Write to me</a>
+  </div>
+  <dl>
+    <div><dt>Drone filming</dt><dd>Your place, your event or your project, filmed from the air in 4K, by day or by night.</dd></div>
+    <div><dt>Photos for companies</dt><dd>For a website, a brochure or social media. I can take new ones, or you can use one from this page.</dd></div>
+    <div><dt>Prints</dt><dd>Any photo on this page, for your wall. Tell me which one and how big.</dd></div>
+  </dl>
+</section>
+
 <section class="write wrap" id="contact">
   <div>
-    <h3>Filming, prints, or a photo for your project? Write to me.</h3>
+    <h3>Questions, ideas, or just want to say hi?</h3>
     <a class="mail" href="mailto:tukall@tukall.com">tukall@tukall.com</a>
   </div>
   <ul class="links">
@@ -286,6 +326,7 @@ const play=(b,id,name,cls)=>b.onclick=()=>{
  d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1" title="${name}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
  b.replaceWith(d)};
 play($('new'),'jVMqCRX2cpY','Twenty Hours of Night','screen scope');
+play($('light'),'5u1Rrg9u2ZI','The lighthouse at Grótta','screen');
 play($('screen'),'j7DOAVMmwFM',"New Year's Eve over Reykjavík",'screen');
 
 const s=$('strip'),pic=s.firstElementChild;
